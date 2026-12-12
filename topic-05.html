@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五、组合计数 · 离散结构考点复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">离散结构 · 考点分类整理</a>
+  <div class="topnav"><a href="index.html">首页目录</a><a href="index.html#cheatsheet">速查表</a></div>
+</header>
+<div class="tabs"><a class="tab " href="topic-01.html">1</a>
+<a class="tab " href="topic-02.html">2</a>
+<a class="tab " href="topic-03.html">3</a>
+<a class="tab " href="topic-04.html">4</a>
+<a class="tab active" href="topic-05.html">5</a>
+<a class="tab " href="topic-06.html">6</a>
+<a class="tab " href="topic-07.html">7</a>
+<a class="tab " href="topic-08.html">8</a>
+<a class="tab " href="topic-09.html">9</a>
+<a class="tab " href="topic-10.html">10</a></div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">05</span><h1>五、组合计数</h1></section>
+<p class="chapter-desc">排列组合、圆排列、隔板法、多重集排列，题量大、易失分。</p>
+<section class="block"><h2>考点讲解</h2>
+<p><strong class="term">排列组合：</strong>P(n,r)=n!/(n−r)!（有顺序）；C(n,r)=n!/(r!(n−r)!)（无顺序）。</p>
+<p><strong class="term">圆排列：</strong>n 个不同元素排成圆有 (n−1)! 种。</p>
+<p><strong class="term">隔板法：</strong>x₁+...+xₖ=n 的正整数解=C(n−1,k−1)；非负整数解=C(n+k−1,k−1)。</p>
+<p><strong class="term">多重集排列：</strong>n 个物体中有 n₁、n₂…个相同，排列数 = n!/(n₁!n₂!…)。</p>
+<p><strong class="term">可重复：</strong>n 种选 r 个的排列 = nʳ，组合 = C(n+r−1,r)。</p>
+<p><strong class="term">分组：</strong>2n 人分成 n 组（每组 2 人、组无标号）=(2n)!/(2ⁿ·n!)；n 本书放 k 个不同书架（书同）=C(n+k−1,k−1)。</p>
+</section>
+<section class="block"><h2>做题技巧</h2>
+<ol class="tips">
+<li>先分&quot;有无顺序&quot;（排列 or 组合）。 隔板法口诀：正整数 C(n−1,k−1)、非负 C(n+k−1,k−1)。 有上限约束用容斥原理：先算总数再减违反约束的情形。 圆排列除以 n；多重集排列除以各重复元素阶乘。 分组无标号要除以组数阶乘（易错点）。</li>
+</ol>
+</section>
+<section class="block"><h2>典型真题（含答案）</h2>
+<div class="qlist">
+<div class="qcard">
+<div class="qhead"><span class="qtag">2017·填空3</span><span class="qno">第 1 题</span></div>
+<div class="qstem">10 人中选 4 人坐在 4 人圆桌旁（左右邻相同算同一种），有种坐法。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：1260。先选 4 人 C(10,4)=210，再圆排列 (4−1)!=6，共 210×6=1260。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2017·单选17</span><span class="qno">第 2 题</span></div>
+<div class="qstem">16 名民警中男性 10 人，选 4 人巡逻，要求男性不少于 2 名，有种选法。</div>
+<ul class="opts">
+<li>A、1605</li>
+<li>B、1520</li>
+<li>C、1071</li>
+<li>D、930</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：A。男 2、3、4 人：C(10,2)C(6,2)+C(10,3)C(6,1)+C(10,4)=675+720+210=1605。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·单选6</span><span class="qno">第 3 题</span></div>
+<div class="qstem">重新排序单词 EVERGREEN 的字母能构成个不同的串。</div>
+<ul class="opts">
+<li>A、120</li>
+<li>B、7560</li>
+<li>C、181440</li>
+<li>D、362880</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B。9 个字母，E 重复 4 次、R 重复 2 次，9!/(4!·2!)=7560。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·单选7</span><span class="qno">第 4 题</span></div>
+<div class="qstem">有个 10 位二进制位串以 000 开始或以 111 结尾。</div>
+<ul class="opts">
+<li>A、120</li>
+<li>B、240</li>
+<li>C、360</li>
+<li>D、480</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B。以 000 开头：2⁷=128；以 111 结尾：2⁷=128；重叠（000 开头且 111 结尾）：2⁴=16。故 128+128−16=240。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·填空4</span><span class="qno">第 5 题</span></div>
+<div class="qstem">若 x₁&gt;6，x₃&lt;4，方程 x₁+x₂+x₃=17 有个非负整数解。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：38。令 y₁=x₁−7，得 y₁+x₂+x₃=10 非负解 C(12,2)=66；减 x₃≥4 情形：y₁+x₂+(x₃−4)=6 非负解 C(8,2)=28；故 66−28=38。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·单选6</span><span class="qno">第 6 题</span></div>
+<div class="qstem">10 男 9 女男女相间排成一排，有种方式。</div>
+<ul class="opts">
+<li>A、90</li>
+<li>B、19!</li>
+<li>C、10!×9!</li>
+<li>D、10!×10!</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：C。男士固定顺序 10!，女士插入 9 个间隔 9!，共 10!×9!。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·单选9</span><span class="qno">第 7 题</span></div>
+<div class="qstem">x₁+x₂+x₃+x₄=8 的正整数解个数为。</div>
+<ul class="opts">
+<li>A、C(7,4)</li>
+<li>B、C(8,4)</li>
+<li>C、C(11,3)</li>
+<li>D、C(11,4)</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：A。正整数解 = C(8−1,4−1)=C(7,3)=35=C(7,4)。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·单选11</span><span class="qno">第 8 题</span></div>
+<div class="qstem">四个人比赛允许并列，有种比赛结果。</div>
+<ul class="opts">
+<li>A、256</li>
+<li>B、75</li>
+<li>C、69</li>
+<li>D、24</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B。名次结果 = 有序划分 = Σ S(4,k)·k! = 1+14+36+24 = 75。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·单选14</span><span class="qno">第 9 题</span></div>
+<div class="qstem">把 2n 个人分成 n 组，每组 2 人，有种分法。</div>
+<ul class="opts">
+<li>A、(2n)!</li>
+<li>B、(2n)!/2ⁿ</li>
+<li>C、(2n)!/n!</li>
+<li>D、(2n)!/(2ⁿ·n!)</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：D。组无标号，(2n)!/(2ⁿ·n!)。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·单选11</span><span class="qno">第 10 题</span></div>
+<div class="qstem">重新排序单词 EVERGREEN 的字母能构成个不同的串。</div>
+<ul class="opts">
+<li>A、120</li>
+<li>B、7560</li>
+<li>C、181440</li>
+<li>D、362880</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B（同 2018 第 6 题，7560）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·填空6</span><span class="qno">第 11 题</span></div>
+<div class="qstem">1000! 的末尾有个 0。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：249。因子 5 的个数 = ⌊1000/5⌋+⌊1000/25⌋+⌊1000/125⌋+⌊1000/625⌋=200+40+8+1=249。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·填空7</span><span class="qno">第 12 题</span></div>
+<div class="qstem">从 1~50 中任取 3 个数使其和能被 3 整除，有种方法。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：6544。mod 3 余 0 有 16 个、余 1 有 17 个、余 2 有 17 个。和整除 3：C(16,3)+C(17,3)+C(17,3)+16×17×17=560+680+680+4624=6544。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·单选9</span><span class="qno">第 13 题</span></div>
+<div class="qstem">从 10 名学生中选 5 名站成一圈，有种排法。</div>
+<ul class="opts">
+<li>A、1512</li>
+<li>B、3024</li>
+<li>C、6048</li>
+<li>D、42336</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：C。C(10,5)×(5−1)!=252×24=6048。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·单选10</span><span class="qno">第 14 题</span></div>
+<div class="qstem">12 匹马赛马（不并列），前三名有种可能。</div>
+<ul class="opts">
+<li>A、120</li>
+<li>B、220</li>
+<li>C、12!</li>
+<li>D、1320</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：D。P(12,3)=12×11×10=1320。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·单选11</span><span class="qno">第 15 题</span></div>
+<div class="qstem">满足等式 x₁+x₂+x₃+x₄≤8 的正整数解个数有。</div>
+<ul class="opts">
+<li>A、35</li>
+<li>B、56</li>
+<li>C、70</li>
+<li>D、495</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：C。引入松弛变量 x₅≥0：x₁+...+x₅=8，x₁..x₄≥1。换元 yᵢ=xᵢ−1，y₁+...+y₄+x₅=4 非负解 C(8,4)=70。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·单选12</span><span class="qno">第 16 题</span></div>
+<div class="qstem">6 人排成一排拍照（含新娘新郎），新娘在新郎左边某个位置，有种安排。</div>
+<ul class="opts">
+<li>A、120</li>
+<li>B、240</li>
+<li>C、360</li>
+<li>D、480</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：C。6!=720，新娘在左概率一半，720/2=360。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·填空3</span><span class="qno">第 17 题</span></div>
+<div class="qstem">一个学生有 3 个芒果、2 个番木瓜、2 个猕猴桃，每天吃 1 个水果（只考虑类型），有种不同的方式吃完。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：210。7!/(3!·2!·2!)=210。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·计算1</span><span class="qno">第 18 题</span></div>
+<div class="qstem">方程 x₁+x₂+x₃=20 有多少个正整数解？</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：C(19,2)=171。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·计算1</span><span class="qno">第 19 题</span></div>
+<div class="qstem">将 5 项工作分配给 3 个雇员：(1) 每人不限；(2) 每人至少 1 项，各有多少种方式？</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：(1) 每项工作 3 种选择，3⁵=243。(2) 3!×S(5,3)=6×25=150。</div></details>
+</div>
+</div>
+</section>
+<nav class="chapnav">
+<a class="prev" href="topic-04.html">← 上一节：四、关系（二元关系）</a>
+<a class="next" href="topic-06.html">下一节：六、递推关系 →</a>
+</nav>
+</main>
+<footer class="footer">华南农业大学《离散结构》历年期末考试（2017—2023）真题分类解析 · 整理于 2026</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

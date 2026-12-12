@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>七、图论基础 · 离散结构考点复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">离散结构 · 考点分类整理</a>
+  <div class="topnav"><a href="index.html">首页目录</a><a href="index.html#cheatsheet">速查表</a></div>
+</header>
+<div class="tabs"><a class="tab " href="topic-01.html">1</a>
+<a class="tab " href="topic-02.html">2</a>
+<a class="tab " href="topic-03.html">3</a>
+<a class="tab " href="topic-04.html">4</a>
+<a class="tab " href="topic-05.html">5</a>
+<a class="tab " href="topic-06.html">6</a>
+<a class="tab active" href="topic-07.html">7</a>
+<a class="tab " href="topic-08.html">8</a>
+<a class="tab " href="topic-09.html">9</a>
+<a class="tab " href="topic-10.html">10</a></div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">07</span><h1>七、图论基础</h1></section>
+<p class="chapter-desc">握手定理、连通性、邻接矩阵、平面图欧拉公式、二分图。</p>
+<section class="block"><h2>考点讲解</h2>
+<p><strong class="term">基本概念：</strong>无向完全图 Kₙ 边数 = n(n−1)/2；有向完全图边数 = n(n−1)；圈图 Cₙ、轮图 Wₙ（W₃=K₄）。</p>
+<p><strong class="term">握手定理：</strong>度数之和 = 2×边数。推论：奇度顶点个数必为偶数。</p>
+<p><strong class="term">邻接矩阵：</strong>A[i][j]=1 表示 i 到 j 有边。无向图对称；有向图边数 = 矩阵中 1 的个数。</p>
+<p><strong class="term">同构：</strong>顶点数、边数、度数序列都相同才可能同构。</p>
+<p><strong class="term">连通性：</strong>连通/弱连通/强连通；割边（桥）；割点。</p>
+<p><strong class="term">二分图：</strong>判定 = 无奇圈。树都是二分图。</p>
+<p><strong class="term">平面图：</strong>欧拉公式 v−e+f=2（f 含无穷面）。</p>
+<p><strong class="term">着色：</strong>轮图 Wₙ（n 奇 3，n 偶 4）；完全图 Kₙ 为 n；二分图为 2。</p>
+</section>
+<section class="block"><h2>做题技巧</h2>
+<ol class="tips">
+<li>无向完全图 n(n−1)/2，有向完全图 n(n−1)。 握手定理：边数 = 度数之和/2；奇度顶点个数必须为偶数。 强连通要求任意两点双向可达。 平面图欧拉公式：已知顶点和度数可求边数再求面数 f=e−v+2。 树是二分图（两色交替染色）；每条边是割边的连通图就是树。</li>
+</ol>
+</section>
+<section class="block"><h2>典型真题（含答案）</h2>
+<div class="qlist">
+<div class="qcard">
+<div class="qhead"><span class="qtag">2017·填空7</span><span class="qno">第 1 题</span></div>
+<div class="qstem">一个连通平面图有 8 个顶点，每个顶点度都为 3，其平面表示把平面分割成个面。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：6。边数 e=8×3/2=12；面数 f=e−v+2=12−8+2=6（含无穷面）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·填空3</span><span class="qno">第 2 题</span></div>
+<div class="qstem">n 个结点的无向完全图的边数为。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：n(n−1)/2。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·单选14</span><span class="qno">第 3 题</span></div>
+<div class="qstem">以下整数序列能成为一个简单图的顶点度数序列的是。</div>
+<ul class="opts">
+<li>A、1,2,2,3,3</li>
+<li>B、1,1,2,2,2</li>
+<li>C、0,1,3,3,3</li>
+<li>D、1,2,4,4,5</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B。B 度数和 8 为偶，且满足可图条件。A 度数和 11 为奇（不可能）；D 含 5（5 个顶点最大度最多 4）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·单选12</span><span class="qno">第 4 题</span></div>
+<div class="qstem">以下无向图中不是二分图的是。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：含奇圈的那个（选项为图，需看原卷图）。判定依据：有奇圈则非二分图。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·单选17</span><span class="qno">第 5 题</span></div>
+<div class="qstem">下面图中着色数最少的是。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：二分图（着色数 2）为最少。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·单选5</span><span class="qno">第 6 题</span></div>
+<div class="qstem">n 个顶点的有向完全图的边数为。</div>
+<ul class="opts">
+<li>A、n(n+1)/2</li>
+<li>B、n(n−1)</li>
+<li>C、n(n−1)/2</li>
+<li>D、n!</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B。每个有序顶点对都有一条有向边，共 n(n−1)。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·单选18</span><span class="qno">第 7 题</span></div>
+<div class="qstem">下面 4 个图中是强连通图。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：需看原卷图，选任意两点双向可达的有向图。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·单选19</span><span class="qno">第 8 题</span></div>
+<div class="qstem">7 人会讲语言情况，如何排圆桌使每人能与左右交谈，可用特殊图解决。</div>
+<ul class="opts">
+<li>A、欧拉图</li>
+<li>B、平面图</li>
+<li>C、偶图</li>
+<li>D、哈密顿图</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：D。圆桌相邻交谈 = 找哈密顿回路。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·单选23</span><span class="qno">第 9 题</span></div>
+<div class="qstem">无向完全图 K₄ 有个非同构的子图。</div>
+<ul class="opts">
+<li>A、11</li>
+<li>B、12</li>
+<li>C、18</li>
+<li>D、19</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：A。K₄ 的非同构子图共 11 个。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·单选24</span><span class="qno">第 10 题</span></div>
+<div class="qstem">结点数为奇数且所有结点度数也为奇数的连通图必定是。</div>
+<ul class="opts">
+<li>A、简单图</li>
+<li>B、多重图</li>
+<li>C、伪图</li>
+<li>D、不存在</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：D。由握手定理，奇度顶点个数必须为偶数。若 n 为奇且每个顶点度为奇，则奇度顶点数为奇数 n，矛盾，故不存在。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·填空9</span><span class="qno">第 11 题</span></div>
+<div class="qstem">若 G 是 10 阶无向连通图，则 G 至少有条边。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：9。n 阶连通图至少 n−1 条边（即树）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·单选15</span><span class="qno">第 12 题</span></div>
+<div class="qstem">设有向图 G 的邻接矩阵为 4×4 且含 6 个 1，则 G 的顶点数与边数分别为。</div>
+<ul class="opts">
+<li>A、4,6</li>
+<li>B、4,8</li>
+<li>C、5,4</li>
+<li>D、4,7</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：A。邻接矩阵 4×4 说明 4 个顶点；有向图边数 = 矩阵中 1 的个数 = 6。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·单选16</span><span class="qno">第 13 题</span></div>
+<div class="qstem">下面 4 个图中是强连通图。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：需看原卷图，选任意两点双向可达者。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·单选18</span><span class="qno">第 14 题</span></div>
+<div class="qstem">n 个顶点的有向完全图的边数为。</div>
+<ul class="opts">
+<li>A、n(n+1)/2</li>
+<li>B、n(n−1)</li>
+<li>C、n(n−1)/2</li>
+<li>D、n!</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B（同 2019 第 5 题）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·填空6</span><span class="qno">第 15 题</span></div>
+<div class="qstem">不带有孤立点的有向多重图具有欧拉回路，当且仅当该图是弱连通的并且每个顶点的相等。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：入度和出度。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·填空8</span><span class="qno">第 16 题</span></div>
+<div class="qstem">一个连通平面图有 6 个顶点，每个顶点度都为 4，其平面表示把平面分割成个面。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：8。边数 e=6×4/2=12；f=e−v+2=12−6+2=8。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·单选9</span><span class="qno">第 17 题</span></div>
+<div class="qstem">以下整数序列能成为一个简单图的顶点度数序列的是。</div>
+<ul class="opts">
+<li>A、1,2,2,3,3</li>
+<li>B、0,1,2,2,2</li>
+<li>C、1,1,2,2,4</li>
+<li>D、1,2,4,4,5</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：C。A 度数和 11 奇；B 度数和 7 奇；D 含 5（5 顶点最大度 4）。仅 C（和 10，最大度 4 合法）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·单选8</span><span class="qno">第 18 题</span></div>
+<div class="qstem">下面 4 个图中是强连通图。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：需看原卷图。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·单选10</span><span class="qno">第 19 题</span></div>
+<div class="qstem">与完全图 K₄ 相同的是。</div>
+<ul class="opts">
+<li>A、圈图 C₃</li>
+<li>B、轮图 W₃</li>
+<li>C、圈图 C₄</li>
+<li>D、轮图 W₄</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B。轮图 W₃ = K₄（3 个外圈顶点 + 中心，两两相连）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·单选12</span><span class="qno">第 20 题</span></div>
+<div class="qstem">以下无向图中有个平面图。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：需看原卷图。判定：能无交叉画在平面上即平面图（K₅、K₃,₃ 及其细分不可平面）。</div></details>
+</div>
+</div>
+</section>
+<nav class="chapnav">
+<a class="prev" href="topic-06.html">← 上一节：六、递推关系</a>
+<a class="next" href="topic-08.html">下一节：八、树 →</a>
+</nav>
+</main>
+<footer class="footer">华南农业大学《离散结构》历年期末考试（2017—2023）真题分类解析 · 整理于 2026</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

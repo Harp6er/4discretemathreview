@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>六、递推关系 · 离散结构考点复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">离散结构 · 考点分类整理</a>
+  <div class="topnav"><a href="index.html">首页目录</a><a href="index.html#cheatsheet">速查表</a></div>
+</header>
+<div class="tabs"><a class="tab " href="topic-01.html">1</a>
+<a class="tab " href="topic-02.html">2</a>
+<a class="tab " href="topic-03.html">3</a>
+<a class="tab " href="topic-04.html">4</a>
+<a class="tab " href="topic-05.html">5</a>
+<a class="tab active" href="topic-06.html">6</a>
+<a class="tab " href="topic-07.html">7</a>
+<a class="tab " href="topic-08.html">8</a>
+<a class="tab " href="topic-09.html">9</a>
+<a class="tab " href="topic-10.html">10</a></div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">06</span><h1>六、递推关系</h1></section>
+<p class="chapter-desc">按“最后一步”分类建立递推式，配齐初始条件，逐项手算即可。</p>
+<section class="block"><h2>考点讲解</h2>
+<p><strong class="term">递推关系：</strong>用前面的项表示后面的项。关键是写出递推式 + 初始条件。</p>
+<p><strong class="term">经典递推：</strong>斐波那契 fₙ=fₙ₋₁+fₙ₋₂（兔子繁殖）；不含 2 个连续 0 的 n 位串 aₙ=aₙ₋₁+aₙ₋₂。</p>
+<p><strong class="term">建立递推的通用思路：</strong>按&quot;最后一步&quot;分类讨论。</p>
+</section>
+<section class="block"><h2>做题技巧</h2>
+<ol class="tips">
+<li>先明确状态 aₙ 表示什么。 按最后一步分类，递推式每项对应一种&quot;最后一步&quot;。 初始条件给全（递推式有几项就给几个初值）。 求具体值逐项手算即可，不必求通项。 &quot;不含/含连续 0&quot;两者之和 = 2ⁿ，可相互检验。</li>
+</ol>
+</section>
+<section class="block"><h2>典型真题（含答案）</h2>
+<div class="qlist">
+<div class="qcard">
+<div class="qhead"><span class="qtag">2017·应用1</span><span class="qno">第 1 题</span></div>
+<div class="qstem">斐波那契兔子问题：(1) 兔子不死，n 个月后兔子对数的递推关系；(2) 每对兔子繁殖 2 对后被送走，求递推关系。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：(1) fₙ=fₙ₋₁+fₙ₋₂，f₀=1，f₁=1。(2) gₙ=gₙ₋₁+gₙ₋₂−gₙ₋₃（繁殖 2 对后被送走，需减去两个月前出生的兔子）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·应用1</span><span class="qno">第 2 题</span></div>
+<div class="qstem">求包含 2 个连续 0 的 n 位二进制位串个数的递推关系，并写出初始条件。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：设 bₙ 为含 2 个连续 0 的 n 位串个数。bₙ=bₙ₋₁+bₙ₋₂+2ⁿ⁻²（n≥2），b₀=b₁=0。推导：第 n 位为 1→bₙ₋₁；第 n 位为 0 且第 n−1 位为 1→bₙ₋₂；第 n、n−1 位都为 0→前 n−2 位任意 2ⁿ⁻²。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·应用1</span><span class="qno">第 3 题</span></div>
+<div class="qstem">用两个信号（2 微秒、3 微秒）发送信息，n 微秒可发送的不同信号数 aₙ：(1) 求递推关系；(2) 求 10 微秒可发送的信号数。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：(1) aₙ=aₙ₋₂+aₙ₋₃，a₀=1，a₁=0，a₂=1。(2) 逐项算到 a₁₀=5。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·应用1</span><span class="qno">第 4 题</span></div>
+<div class="qstem">用地砖（红/绿/灰）铺人行道，无两块红砖相邻，同色不加区别：(1) 求 n 块砖的递推关系；(2) 7 块砖有多少种方式。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：(1) aₙ=2aₙ₋₁+2aₙ₋₂，a₁=3，a₂=8。(2) 逐项算到 a₇=1224。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·应用1</span><span class="qno">第 5 题</span></div>
+<div class="qstem">用三个信号（1、2、3 微秒）发信息：(1) 递推关系；(2) 10 微秒内可发多少不同信息。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：(1) aₙ=aₙ₋₁+aₙ₋₂+aₙ₋₃，a₀=1，a₁=1，a₂=2。(2) 逐项算到 a₁₀=274。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·填空4</span><span class="qno">第 6 题</span></div>
+<div class="qstem">不含 2 个连续 0 的 n 位二进制位串个数 aₙ 的递推关系为；包含 2 个连续 0 的 n 位串个数 bₙ 的递推关系为。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：aₙ=aₙ₋₁+aₙ₋₂（a₀=1，a₁=2）；bₙ=bₙ₋₁+bₙ₋₂+2ⁿ⁻²（b₀=b₁=0）。</div></details>
+</div>
+</div>
+</section>
+<nav class="chapnav">
+<a class="prev" href="topic-05.html">← 上一节：五、组合计数</a>
+<a class="next" href="topic-07.html">下一节：七、图论基础 →</a>
+</nav>
+</main>
+<footer class="footer">华南农业大学《离散结构》历年期末考试（2017—2023）真题分类解析 · 整理于 2026</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

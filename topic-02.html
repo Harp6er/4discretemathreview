@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二、谓词逻辑 · 离散结构考点复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">离散结构 · 考点分类整理</a>
+  <div class="topnav"><a href="index.html">首页目录</a><a href="index.html#cheatsheet">速查表</a></div>
+</header>
+<div class="tabs"><a class="tab " href="topic-01.html">1</a>
+<a class="tab active" href="topic-02.html">2</a>
+<a class="tab " href="topic-03.html">3</a>
+<a class="tab " href="topic-04.html">4</a>
+<a class="tab " href="topic-05.html">5</a>
+<a class="tab " href="topic-06.html">6</a>
+<a class="tab " href="topic-07.html">7</a>
+<a class="tab " href="topic-08.html">8</a>
+<a class="tab " href="topic-09.html">9</a>
+<a class="tab " href="topic-10.html">10</a></div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">02</span><h1>二、谓词逻辑</h1></section>
+<p class="chapter-desc">全称量词配蕴含、存在量词配合取；约束变元、量词消去与演绎证明必考。</p>
+<section class="block"><h2>考点讲解</h2>
+<p><strong class="term">量词：</strong>全称量词 ∀xP(x)、存在量词 ∃xP(x)。</p>
+<p><strong class="term">约束变元与自由变元：</strong>受量词管辖的变元是约束变元，否则是自由变元。判断方法：看变量是否在某量词的辖域内。</p>
+<p><strong class="term">量词翻译（必考，牢记搭配）：</strong></p>
+<p>&quot;所有的 P 都是 Q&quot; → ∀x(P(x)→Q(x))（全称配&quot;→&quot;）</p>
+<p>&quot;存在 P 是 Q&quot; → ∃x(P(x)∧Q(x))（存在配&quot;∧&quot;）</p>
+<p>&quot;没有 P 是 Q&quot; → ¬∃x(P(x)∧Q(x))</p>
+<p>&quot;有的 P 不是 Q&quot; → ∃x(P(x)∧¬Q(x))</p>
+<p><strong class="term">量词推理规则：</strong>全称实例（UI）：∀xP(x)⇒P(a)；存在实例（EI）：∃xP(x)⇒P(c)；存在引入（EG）：P(a)⇒∃xP(x)；全称引入（UG）。</p>
+<p><strong class="term">量词否定：</strong>¬∀xP(x) ⇔ ∃x¬P(x)；¬∃xP(x) ⇔ ∀x¬P(x)。</p>
+<p><strong class="term">消去量词：</strong>论域为有限集 {a,b,c} 时，∀xP(x)⇔P(a)∧P(b)∧P(c)，∃xP(x)⇔P(a)∨P(b)∨P(c)。</p>
+</section>
+<section class="block"><h2>做题技巧</h2>
+<ol class="tips">
+<li>全称配&quot;→&quot;、存在配&quot;∧&quot;，这是翻译第一大坑。 判断约束/自由变元：先找量词，圈出辖域。 消去量词：论域只有几个元素时，∀ 展开成 ∧、∃ 展开成 ∨。 演绎证明：符号化前提和结论，用 UI/EI/UG/EG 逐步推导。</li>
+</ol>
+</section>
+<section class="block"><h2>典型真题（含答案）</h2>
+<div class="qlist">
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·单选2</span><span class="qno">第 1 题</span></div>
+<div class="qstem">若在公式 ∀xF(x,y) 中，自由出现的变元为（　）。</div>
+<ul class="opts">
+<li>A、x</li>
+<li>B、y</li>
+<li>C、x 和 y</li>
+<li>D、x 和 y 都不是</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B。x 在量词 ∀x 辖域内是约束变元；y 不在任何量词辖域内，是自由变元。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·填空1</span><span class="qno">第 2 题</span></div>
+<div class="qstem">令 L(x,y) 为&quot;x 爱 y&quot;，论域是全世界所有人的集合，则&quot;有人除了自己以外谁都不爱&quot;表示为。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：∃x∀y(x≠y → ¬L(x,y))。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·填空2</span><span class="qno">第 3 题</span></div>
+<div class="qstem">R(x)：&quot;x 是一只兔子&quot;，H(x)：&quot;x 跳跃&quot;，论域是所有动物。则 ∀x(R(x)→H(x)) 可翻译为。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：所有兔子都会跳跃（每一只兔子都跳跃）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·单选5</span><span class="qno">第 4 题</span></div>
+<div class="qstem">令 P(x) 表示&quot;单词 x 含字母 a&quot;。下列选项真值为&quot;假&quot;的是（　）。</div>
+<ul class="opts">
+<li>A、P(apple)</li>
+<li>B、P(false)</li>
+<li>C、P(one)</li>
+<li>D、P(orange)</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：C。&quot;one&quot; 不含字母 a，故 P(one) 为假。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·单选8</span><span class="qno">第 5 题</span></div>
+<div class="qstem">在谓词演算中，P(a) 是 ∀xP(x) 的有效结论，理论依据是（　）。</div>
+<ul class="opts">
+<li>A、全称量词实例规则（UI）</li>
+<li>B、全称量词引入规则（UG）</li>
+<li>C、存在量词实例规则（EI）</li>
+<li>D、存在量词引入规则（EG）</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：A。由 ∀xP(x) 推出特例 P(a)，是 UI 规则。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·计算1</span><span class="qno">第 6 题</span></div>
+<div class="qstem">令 P(x)：&quot;学生 x 会微积分&quot;，Q(x)：&quot;学生 x 是计算机专业&quot;。个体域为学生集合。用量化式表示：</div>
+<ul class="opts">
+<li>(1) 计算机专业有学生会微积分；(2) 不是每个计算机专业的学生都会微积分；(3) 计算机专业的黎明同学会微积分；(4) 非计算机专业的学生也有会微积分的；(5) 计算机专业只有一个学生不会微积分。</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：<br>(1) ∃x(Q(x)∧P(x))<br>(2) ¬∀x(Q(x)→P(x))<br>(3) Q(黎明)∧P(黎明)<br>(4) ∃x(¬Q(x)∧P(x))<br>(5) ∃x(Q(x)∧¬P(x)∧∀y((Q(y)∧¬P(y))→y=x))</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·单选5</span><span class="qno">第 7 题</span></div>
+<div class="qstem">C(x)：&quot;x 是一个喜剧演员&quot;，F(x)：&quot;x 很有趣&quot;，论域是所有人。则&quot;所有的喜剧演员都很有趣&quot;表示为（　）。</div>
+<ul class="opts">
+<li>A、∀x(C(x)→F(x))</li>
+<li>B、∀x(C(x)∧F(x))</li>
+<li>C、∃x(C(x)→F(x))</li>
+<li>D、∃x(C(x)∧F(x))</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：A。全称配&quot;→&quot;。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·填空1</span><span class="qno">第 8 题</span></div>
+<div class="qstem">命题函数 P(x) 的论域为 {a,b,c}，只使用合取和否定（消去量词），∃x¬P(x) 可表达为。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：¬P(a)∨¬P(b)∨¬P(c)。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·证明1</span><span class="qno">第 9 题</span></div>
+<div class="qstem">将&quot;凡是计算机专业的学生都要学习离散结构。李明是计算机专业的，因此李明要学离散结构&quot;符号化，并用演绎法证明。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：设 C(x)：&quot;x 是计算机专业的&quot;，D(x)：&quot;x 要学离散结构&quot;。<br>前提：∀x(C(x)→D(x))，C(李明)。结论：D(李明)。<br>证明：由 ∀x(C(x)→D(x)) 用 UI 得 C(李明)→D(李明)；再由 C(李明) 用假言推理得 D(李明)。</div></details>
+</div>
+</div>
+</section>
+<nav class="chapnav">
+<a class="prev" href="topic-01.html">← 上一节：一、命题逻辑</a>
+<a class="next" href="topic-03.html">下一节：三、集合论 →</a>
+</nav>
+</main>
+<footer class="footer">华南农业大学《离散结构》历年期末考试（2017—2023）真题分类解析 · 整理于 2026</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

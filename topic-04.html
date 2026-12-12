@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>四、关系（二元关系） · 离散结构考点复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">离散结构 · 考点分类整理</a>
+  <div class="topnav"><a href="index.html">首页目录</a><a href="index.html#cheatsheet">速查表</a></div>
+</header>
+<div class="tabs"><a class="tab " href="topic-01.html">1</a>
+<a class="tab " href="topic-02.html">2</a>
+<a class="tab " href="topic-03.html">3</a>
+<a class="tab active" href="topic-04.html">4</a>
+<a class="tab " href="topic-05.html">5</a>
+<a class="tab " href="topic-06.html">6</a>
+<a class="tab " href="topic-07.html">7</a>
+<a class="tab " href="topic-08.html">8</a>
+<a class="tab " href="topic-09.html">9</a>
+<a class="tab " href="topic-10.html">10</a></div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">04</span><h1>四、关系（二元关系）</h1></section>
+<p class="chapter-desc">五大性质、等价关系与划分、偏序哈斯图、闭包——每年必考的核心。</p>
+<section class="block"><h2>考点讲解</h2>
+<p>关系的性质（最重要，每年必考）：</p>
+<p><strong class="term">自反：</strong>∀a∈A，(a,a)∈R（对角线全有）；反自反：对角线全无</p>
+<p><strong class="term">对称：</strong>(a,b)∈R ⇒ (b,a)∈R；反对称：(a,b)∈R 且 (b,a)∈R ⇒ a=b（除对角无双向边）</p>
+<p><strong class="term">传递：</strong>(a,b)∈R 且 (b,c)∈R ⇒ (a,c)∈R</p>
+<p><strong class="term">用关系矩阵判断：</strong>自反看对角线全 1；对称看矩阵对称；反对称看对称位置不同时为 1；传递看 R²⊆R。</p>
+<p><strong class="term">等价关系：</strong>自反+对称+传递。等价关系 ↔ 划分（一一对应）。</p>
+<p><strong class="term">偏序关系：</strong>自反+反对称+传递。如&quot;≤&quot;、整除、包含关系。</p>
+<p><strong class="term">哈斯图：</strong>极大元=最上层元素，极小元=最下层；最大元/最小元（唯一或不存在）；上界/下界；最小上界（上确界）/最大下界（下确界）。</p>
+<p><strong class="term">闭包：</strong>自反闭包 r(R)=R∪{(a,a)}；对称闭包 s(R)=R∪R⁻¹；传递闭包 t(R)=R∪R²∪R³∪…。</p>
+<p><strong class="term">逆关系：</strong>R⁻¹={(b,a)|(a,b)∈R}。合成：R∘S 一般不满足交换律。</p>
+</section>
+<section class="block"><h2>做题技巧</h2>
+<ol class="tips">
+<li>判断性质最有效是画关系矩阵。 R²⊆R ⇔ 传递（填空常考结论）。 哈斯图：极大元看顶层、极小元看底层；最大元要求&quot;独一无二的顶层&quot;。 划分判定：各块互不相交、并起来是全集、每块非空。 等价关系有&quot;对称&quot;无&quot;反对称&quot;，偏序有&quot;反对称&quot;无&quot;对称&quot;，两者都有自反和传递。</li>
+</ol>
+</section>
+<section class="block"><h2>典型真题（含答案）</h2>
+<div class="qlist">
+<div class="qcard">
+<div class="qhead"><span class="qtag">2017·单选4</span><span class="qno">第 1 题</span></div>
+<div class="qstem">设 A={1,2,3,4}，A 上不超过 2 个等价类的等价关系有个。</div>
+<ul class="opts">
+<li>A、7</li>
+<li>B、8</li>
+<li>C、9</li>
+<li>D、10</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B。等价类个数即划分块数。1 块：1 种（整体）；2 块：(2⁴−2)/2=7 种（每个元素选左或右，除去全左全右，再除 2 去对称）。共 1+7=8。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2017·单选19</span><span class="qno">第 2 题</span></div>
+<div class="qstem">实数集 R 上，是等价关系（(x,y)∈S 当且仅当）：</div>
+<ul class="opts">
+<li>A、x+y=0</li>
+<li>B、xy≥0</li>
+<li>C、x−y 是有理数</li>
+<li>D、x=1 或 y=1</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：C。x−y 为有理数是等价关系（自反、对称、传递）。A 无自反，B 无传递，D 无自反。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·单选11</span><span class="qno">第 3 题</span></div>
+<div class="qstem">设 A={1,2,3}，A 上的偏序关系有个。</div>
+<ul class="opts">
+<li>A、13</li>
+<li>B、16</li>
+<li>C、19</li>
+<li>D、20</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：C。3 元集合上的偏序关系共有 19 个。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·填空6</span><span class="qno">第 4 题</span></div>
+<div class="qstem">A={1,2,3,4}，R={(1,2),(3,2),(4,2),(1,3),(1,1),(4,4)}，其传递闭包是。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：{(1,1),(1,2),(1,3),(3,2),(4,2),(4,4)}。补充传递缺失的 (1,2)（由 (1,3),(3,2) 推出）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·单选7</span><span class="qno">第 5 题</span></div>
+<div class="qstem">R={(2,2),(2,3),(2,4),(3,2),(3,3),(3,4)}，则 R 具有。</div>
+<ul class="opts">
+<li>A、自反性</li>
+<li>B、对称性</li>
+<li>C、反对称性</li>
+<li>D、传递性</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：D。验证传递：2→3→4 有 2→4；3→2→4 有 3→4，传递成立。不自反（缺 (1,1),(4,4)），含 (2,3),(3,2) 双向故不反对称。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·单选8</span><span class="qno">第 6 题</span></div>
+<div class="qstem">下列说法错误的是。</div>
+<ul class="opts">
+<li>A、等价关系和偏序关系都具有自反性和对称性</li>
+<li>B、等价关系和偏序关系都具有自反性和传递性</li>
+<li>C、等价关系和偏序关系都具有传递性</li>
+<li>D、等价关系和偏序关系都具有自反性</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：A。偏序关系不具有对称性（它是反对称的），故 A 错。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·单选12</span><span class="qno">第 7 题</span></div>
+<div class="qstem">S={1,2,3,4}，S×S 上的等价关系 R：((a,b),(c,d))∈R 当且仅当 a+d=b+c，则 R 产生的划分共有个分块。</div>
+<ul class="opts">
+<li>A、4</li>
+<li>B、5</li>
+<li>C、6</li>
+<li>D、7</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：D。a+d=b+c 即 a−b=c−d，按 a−b 取值分类。a,b∈{1,2,3,4}，a−b 取值 −3,−2,−1,0,1,2,3 共 7 个，故 7 个分块。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·单选12</span><span class="qno">第 8 题</span></div>
+<div class="qstem">A={1,2,3}，R₁={(1,1),(2,2)}，R₂={(1,1),(1,2),(2,1),(2,2)}，R₃={(1,2),(1,3)}，R₄={(1,2),(2,1),(1,3)}，则既对称又反对称的是。</div>
+<ul class="opts">
+<li>A、R₁</li>
+<li>B、R₂</li>
+<li>C、R₃</li>
+<li>D、R₄</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：A。R₁ 只有对角元素，既对称又反对称。R₂ 含 (1,2),(2,1) 双向，对称但不反对称；R₄ 同含双向不反对称。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·单选14</span><span class="qno">第 9 题</span></div>
+<div class="qstem">R={(1,4),(2,1),(2,3),(3,1),(4,2),(4,3)} 是 A={1,2,3,4} 上的关系，则 R 具备性质。</div>
+<ul class="opts">
+<li>A、自反</li>
+<li>B、对称</li>
+<li>C、反对称</li>
+<li>D、传递</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：C。无 (i,i) 不自反；检查无双向边故反对称。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·单选15</span><span class="qno">第 10 题</span></div>
+<div class="qstem">A={1,2,3,...,10}，下列是 A 的划分。</div>
+<ul class="opts">
+<li>A、{{1,3,6},{2,8,10},{4,6,7}}</li>
+<li>B、{{1,2,7},{3,5,10},{4,6,8}}</li>
+<li>C、{{1,5,7,2,4,8,9,3,6,10}}</li>
+<li>D、{{1,5,7},{2,4,8,9},{3,5,6,10}}</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B。A 中 6 重复、D 中 5 重复，排除；C 是全集单块划分（合法但通常不选）；B 无重叠、并为全集、每块非空，是规范划分。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·单选16</span><span class="qno">第 11 题</span></div>
+<div class="qstem">A={1,2,3,4} 上，是偏序关系。</div>
+<ul class="opts">
+<li>A、R={(1,1),(1,2),(1,3),(1,4),(2,2),(2,1),(2,4),(3,1),(3,4),(4,4)}</li>
+<li>B、R={(1,1),(1,2),(1,3),(1,4),(2,2),(2,3),(2,4),(3,3),(3,4),(4,4)}</li>
+<li>C、R={(1,1),(1,2),(1,3),(1,4),(2,2),(2,1),(3,1),(3,3),(4,1),(4,4)}</li>
+<li>D、R={(2,1),(1,2),(1,3),(1,4),(2,2),(4,3),(2,4),(3,3),(3,4),(4,4)}</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B。B 自反（全对角）、反对称（无双向）、传递（≤ 结构），是偏序。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·单选17</span><span class="qno">第 12 题</span></div>
+<div class="qstem">A={1,6,9,12,18,36}，⩽ 为整除关系，B={6,12,18} 的极大元、极小元、上界、下界分别为。</div>
+<ul class="opts">
+<li>A、12,18；6；36；6</li>
+<li>B、12,18；6；36；1,6</li>
+<li>C、18；6；18；6</li>
+<li>D、12,18；6；18,36；1,6</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：D。极大元 12、18；极小元 6；上界（能被 6、12、18 都整除的）只有 36；下界（能整除三者的）1、6。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·填空5</span><span class="qno">第 13 题</span></div>
+<div class="qstem">A={0,1,2,3,4,5}，R={(0,0),(1,1),(1,2),(1,3),(2,1),(2,2),(2,3),(3,1),(3,2),(3,3),(4,4),(4,5),(5,4),(5,5)}，则 A/R = 。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：{{0},{1,2,3},{4,5}}。三个等价类：{0}、{1,2,3}、{4,5}。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·单选13</span><span class="qno">第 14 题</span></div>
+<div class="qstem">A={1,2,3}，R₁={(1,1),(2,2)}，R₂={(1,1),(1,2),(2,1),(2,2)}，R₃={(1,2),(1,3)}，R₄={(1,2),(2,1),(1,3)}，则既是对称的也是反对称的是。</div>
+<ul class="opts">
+<li>A、R₁</li>
+<li>B、R₂</li>
+<li>C、R₃</li>
+<li>D、R₄</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：A。R₁ 只有对角元素，既对称又反对称。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·单选14</span><span class="qno">第 15 题</span></div>
+<div class="qstem">R={(1,4),(2,1),(2,3),(3,1),(4,2),(4,3)} 是 A={1,2,3,4} 上的二元关系，则 R 具备性质。</div>
+<ul class="opts">
+<li>A、自反</li>
+<li>B、对称</li>
+<li>C、反对称</li>
+<li>D、传递</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：C。无双向边，故反对称。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·填空5</span><span class="qno">第 16 题</span></div>
+<div class="qstem">若关系 R 的关系矩阵为对称矩阵，则 R 一定具有。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：对称性。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·证明2</span><span class="qno">第 17 题</span></div>
+<div class="qstem">设 R 是定义在正整数有序对集合上的关系，((a,b),(c,d))∈R 当且仅当 a+d=b+c。证明 R 具有传递性。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：设 ((a,b),(c,d))∈R 且 ((c,d),(e,f))∈R，则 a+d=b+c 且 c+f=d+e。两式相加：a+d+c+f=b+c+d+e，消去 c、d 得 a+f=b+e，即 ((a,b),(e,f))∈R。故 R 传递。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·单选6</span><span class="qno">第 18 题</span></div>
+<div class="qstem">设 A={1,2}，则 A 上的偏序关系有个。</div>
+<ul class="opts">
+<li>A、2</li>
+<li>B、3</li>
+<li>C、4</li>
+<li>D、5</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B。2 元集合上的偏序关系共 3 个。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·单选7</span><span class="qno">第 19 题</span></div>
+<div class="qstem">下列子集族是 {1,2,3,4,5,6} 的划分。</div>
+<ul class="opts">
+<li>A、{1,2},{2,3,4},{5,6}</li>
+<li>B、{1},{2,3,6},{1,4},{5}</li>
+<li>C、{2,4,6},{1,3,5,7}</li>
+<li>D、{1,2,3,4,5,6}</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：D。A 中 2 重复；B 中 1 重复；C 含 7（不在全集）；D 是全集单块划分，合法。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·填空5</span><span class="qno">第 20 题</span></div>
+<div class="qstem">A={1,2,3,...,10}，R={(x,y)|x,y∈A∧x&gt;y}，则在自反、对称、反对称、传递性中，R 具有性和性。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：反对称性和传递性。x&gt;y 是严格偏序：反对称（不可能同时 x&gt;y 且 y&gt;x）且传递（x&gt;y&gt;z ⇒ x&gt;z），但不自反。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·填空6</span><span class="qno">第 21 题</span></div>
+<div class="qstem">P 是所有人的集合，R={(x,y)|x 是 y 的父亲}，S={(x,y)|x 是 y 的母亲}，则关系 {(x,y)|x 是 y 的外祖父} 的表达式是。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：R∘S（先找母亲 S，再找母亲的父亲 R，外祖父 = 母亲的父亲）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·填空7</span><span class="qno">第 22 题</span></div>
+<div class="qstem">在一个 n 元素集合上有个二元关系，其中有个自反关系。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：2^(n²)；2^(n²−n)。n² 个有序对各独立取 0/1，故 2^(n²) 个关系；自反要求 n 个对角线全 1，剩 n²−n 个自由，故 2^(n²−n) 个。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·计算2</span><span class="qno">第 23 题</span></div>
+<div class="qstem">A={1,2,3,4,5,6} 上的整除关系：(1) 画哈塞图；(2) 求最大元、最小元、极大元、极小元；(3) 求 B={2,3,6} 的上界、下界、最小上界、最小下界。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：(1) 哈塞图：1 在底；2、3 在第二层（1 整除 2、3）；4、5、6 在上层（2 整除 4、6；3 整除 6；1 整除 5），6 位于 2、3 之上。(2) 极大元 4、5、6；极小元 1；最大元无；最小元 1。(3) B={2,3,6}：上界 6；下界 1；最小上界 6；最小下界 1。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·计算2 / 2021·计算2（哈斯图）</span><span class="qno">第 24 题</span></div>
+<div class="qstem">对哈斯图表示的偏序求极大元、极小元、最大元、最小元、{a,b,c} 的上界、{f,g,h} 的下界。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">解题要点：极大元 = 最上层元素；极小元 = 最下层；最大元 = 唯一的最上层（多个极大元则无最大元）；上界 = 能&quot;盖住&quot; a、b、c 三者的元素；下界 = 被 f、g、h 三者&quot;盖住&quot;的元素。具体答案依原卷哈斯图读取。</div></details>
+</div>
+</div>
+</section>
+<nav class="chapnav">
+<a class="prev" href="topic-03.html">← 上一节：三、集合论</a>
+<a class="next" href="topic-05.html">下一节：五、组合计数 →</a>
+</nav>
+</main>
+<footer class="footer">华南农业大学《离散结构》历年期末考试（2017—2023）真题分类解析 · 整理于 2026</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

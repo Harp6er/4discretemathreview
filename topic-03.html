@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三、集合论 · 离散结构考点复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">离散结构 · 考点分类整理</a>
+  <div class="topnav"><a href="index.html">首页目录</a><a href="index.html#cheatsheet">速查表</a></div>
+</header>
+<div class="tabs"><a class="tab " href="topic-01.html">1</a>
+<a class="tab " href="topic-02.html">2</a>
+<a class="tab active" href="topic-03.html">3</a>
+<a class="tab " href="topic-04.html">4</a>
+<a class="tab " href="topic-05.html">5</a>
+<a class="tab " href="topic-06.html">6</a>
+<a class="tab " href="topic-07.html">7</a>
+<a class="tab " href="topic-08.html">8</a>
+<a class="tab " href="topic-09.html">9</a>
+<a class="tab " href="topic-10.html">10</a></div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">03</span><h1>三、集合论</h1></section>
+<p class="chapter-desc">幂集、笛卡尔积、容斥原理与鸽巢原理，填空计算常客。</p>
+<section class="block"><h2>考点讲解</h2>
+<p><strong class="term">基本概念：</strong>幂集 P(A)（|A|=n 时 |P(A)|=2ⁿ）；笛卡尔积 A×B（|A|=m,|B|=n 时 |A×B|=mn）。</p>
+<p><strong class="term">容斥原理：</strong>|A∪B|=|A|+|B|−|A∩B|；三集合 |A∪B∪C|=|A|+|B|+|C|−|A∩B|−|A∩C|−|B∩C|+|A∩B∩C|。</p>
+<p><strong class="term">鸽巢原理：</strong>把 N 个物体放入 k 个盒子，必有一盒至少装 ⌈N/k⌉ 个。</p>
+<p><strong class="term">包含关系：</strong>元素与集合用&quot;∈&quot;，集合与集合用&quot;⊆&quot;。x⊆x 恒真，x∈x 通常无意义。</p>
+</section>
+<section class="block"><h2>做题技巧</h2>
+<ol class="tips">
+<li>容斥题画韦恩图逐层填数，记&quot;加三单、减三双、加一三&quot;。 鸽巢题先定&quot;物体&quot;和&quot;盒子&quot;，再用 ⌈N/k⌉。 幂集元素个数直接套 2ⁿ；{∅} 的幂集是 {∅,{∅}}。 含偶数个元素的子集数 = 2ⁿ⁻¹（一半含偶、一半含奇）。</li>
+</ol>
+</section>
+<section class="block"><h2>典型真题（含答案）</h2>
+<div class="qlist">
+<div class="qcard">
+<div class="qhead"><span class="qtag">2017·填空1</span><span class="qno">第 1 题</span></div>
+<div class="qstem">如果 A 有 m 个元素，B 有 n 个元素，则 A×B 有个不同的元素。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：mn。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2017·单选7</span><span class="qno">第 2 题</span></div>
+<div class="qstem">某乡 32 户果农，26 户种柚子，24 户种橘子，5 户两种都不种，则同时种两种的有户。</div>
+<ul class="opts">
+<li>A、21</li>
+<li>B、22</li>
+<li>C、23</li>
+<li>D、24</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：C。由容斥：32−5=27=|A∪B|=26+24−|A∩B|，得 |A∩B|=23。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·单选5</span><span class="qno">第 3 题</span></div>
+<div class="qstem">2 是集合中的元素。</div>
+<ul class="opts">
+<li>A、{{2},{{2}}}</li>
+<li>B、{x∈R|x 是大于 1 的整数}</li>
+<li>C、{{2},{2,{2}}}</li>
+<li>D、{x∈R|x 是一个整数的平方}</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B。B 是大于 1 的整数集合，含 2。A、C 的元素是集合而非 2；D 是平方数集合，2 不是平方数。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·填空3</span><span class="qno">第 4 题</span></div>
+<div class="qstem">一个机器随机把信放入信袋。100 封信中&quot;恰好 99 封放对&quot;的概率是。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：0。若 99 封放对，剩下 1 封也必然放对（只剩唯一位置），故&quot;恰 99 封对&quot;不可能发生，概率为 0。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·填空5</span><span class="qno">第 5 题</span></div>
+<div class="qstem">任意 25 个整数中至少有个整数被 4 除的余数相等。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：7。余数有 0,1,2,3 共 4 类（4 个盒子），⌈25/4⌉=7。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·填空3</span><span class="qno">第 6 题</span></div>
+<div class="qstem">红、黄、蓝三种颜色的帽子各 5 顶放入盒子，要保证取出的帽子中至少有 3 顶同色，至少应取出顶。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：7。最坏情况：3 种颜色各取 2 顶（6 顶）仍无 3 同色，再取 1 顶必同色，共 7 顶。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·填空4</span><span class="qno">第 7 题</span></div>
+<div class="qstem">有限集合 A 上可定义 2³⁶ 个不同的对称关系，则 A 有个元素。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：9。n 元集合的对称关系有 2^(n(n+1)/2) 个（对角线 n 个 + 对角线上方 C(n,2) 个位置可独立取 0/1）。令 n(n+1)/2=36，得 n=8。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·单选9</span><span class="qno">第 8 题</span></div>
+<div class="qstem">5 道单选题，每题 4 个选项，允许不作答，一个学生可能有种回答方式。</div>
+<ul class="opts">
+<li>A、120</li>
+<li>B、625</li>
+<li>C、1024</li>
+<li>D、3125</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：D。每题有 4+1=5 种选择（含不答），5 题共 5⁵=3125。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·单选7</span><span class="qno">第 9 题</span></div>
+<div class="qstem">集合 A 含 10 个元素，A 的恰好含偶数个元素的子集共有个。</div>
+<ul class="opts">
+<li>A、64</li>
+<li>B、128</li>
+<li>C、256</li>
+<li>D、512</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：D。含偶元素的子集数 = 2⁹ = 512。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·单选8</span><span class="qno">第 10 题</span></div>
+<div class="qstem">40 名女生中，18 人喜欢下棋，23 人喜欢足球，喜欢骑车人数待求；既下棋又足球 9 人，既下棋又骑车 7 人，既足球又骑车 12 人，三项都喜欢的 4 人，每人都至少喜欢一项。则喜欢骑车的女生有人。</div>
+<ul class="opts">
+<li>A、21</li>
+<li>B、22</li>
+<li>C、23</li>
+<li>D、24</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：C。设骑车人数为 c，由三集合容斥：40=18+23+c−9−7−12+4，解得 c=23。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·填空2</span><span class="qno">第 11 题</span></div>
+<div class="qstem">集合 {∅,{∅}} 的幂集为。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：{∅, {∅}, {{∅}}, {∅,{∅}}}。共 2²=4 个元素。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·填空3</span><span class="qno">第 12 题</span></div>
+<div class="qstem">从 52 张标准扑克牌（无大小王）中需选张才能保证至少 2 张不同点数；需选张才能保证至少 2 张 A。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：5；50。第一问：最坏情况 4 张同点数（如 4 张 A），第 5 张必不同点数；第二问：最坏情况先取走非 A 的 48 张 + 1 张 A，共 49 张仍可能只有 1 张 A，第 50 张必得第 2 张 A。</div></details>
+</div>
+</div>
+</section>
+<nav class="chapnav">
+<a class="prev" href="topic-02.html">← 上一节：二、谓词逻辑</a>
+<a class="next" href="topic-04.html">下一节：四、关系（二元关系） →</a>
+</nav>
+</main>
+<footer class="footer">华南农业大学《离散结构》历年期末考试（2017—2023）真题分类解析 · 整理于 2026</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

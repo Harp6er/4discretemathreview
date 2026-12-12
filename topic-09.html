@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>九、特殊图（欧拉图、哈密顿图等） · 离散结构考点复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">离散结构 · 考点分类整理</a>
+  <div class="topnav"><a href="index.html">首页目录</a><a href="index.html#cheatsheet">速查表</a></div>
+</header>
+<div class="tabs"><a class="tab " href="topic-01.html">1</a>
+<a class="tab " href="topic-02.html">2</a>
+<a class="tab " href="topic-03.html">3</a>
+<a class="tab " href="topic-04.html">4</a>
+<a class="tab " href="topic-05.html">5</a>
+<a class="tab " href="topic-06.html">6</a>
+<a class="tab " href="topic-07.html">7</a>
+<a class="tab " href="topic-08.html">8</a>
+<a class="tab active" href="topic-09.html">9</a>
+<a class="tab " href="topic-10.html">10</a></div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">09</span><h1>九、特殊图（欧拉图、哈密顿图等）</h1></section>
+<p class="chapter-desc">欧拉/哈密顿回路判定、Dijkstra 最短路径、着色应用题。</p>
+<section class="block"><h2>考点讲解</h2>
+<p><strong class="term">欧拉图：</strong>欧拉回路 = 经过每条边恰一次的回路。判定（无向图）：连通且所有顶点度数都是偶数；欧拉通路（一笔画）：连通且恰有 0 个或 2 个奇度顶点。判定（有向图）：弱连通且每个顶点入度 = 出度。</p>
+<p><strong class="term">哈密顿图：</strong>哈密顿回路 = 经过每个顶点恰一次的回路。无简单充要条件：</p>
+<p><strong class="term">必要条件：</strong>有哈密顿回路的图必连通；去掉 k 个顶点后连通分量 ≤ k。</p>
+<p><strong class="term">充分条件（Dirac）：</strong>n≥3 且每个顶点度 ≥ n/2。</p>
+<p><strong class="term">重要结论：</strong>有奇数个顶点的二分图没有哈密顿回路（二分图任何回路都是偶长）。</p>
+<p><strong class="term">欧拉 vs 哈密顿：</strong>欧拉看&quot;边&quot;（每条边走一次），哈密顿看&quot;点&quot;（每个点走一次）。两者无必然联系。</p>
+<p><strong class="term">最短路径（Dijkstra）：</strong>从源点出发，每次选当前距离最小且未确定的顶点，松弛其邻居。</p>
+<p><strong class="term">旅行商问题（TSP）：</strong>找经过所有顶点恰一次、总权最小的回路。小规模用枚举比较。</p>
+<p><strong class="term">着色问题：</strong>二分图为 2；奇圈为 3；轮图 Wₙ（n 奇 3，n 偶 4）；完全图 Kₙ 为 n。</p>
+</section>
+<section class="block"><h2>做题技巧</h2>
+<ol class="tips">
+<li>欧拉回路判定：连通 + 所有点偶数度。有奇度顶点就没有欧拉回路。 一笔画（欧拉通路）：0 个或 2 个奇度顶点，2 个奇度顶点是起点终点。 哈密顿 vs 欧拉：两者互不蕴含，会举反例（如三角形加一条边有哈密顿回路但顶点有奇度）。 奇数顶点二分图无哈密顿回路：证明题标准答案——二分图回路必为偶长。 Dijkstra：按&quot;永久标号&quot;逐步扩展，写清每步选中顶点和更新距离。 着色应用题：把冲突关系画成图，着色数就是答案。</li>
+</ol>
+</section>
+<section class="block"><h2>典型真题（含答案）</h2>
+<div class="qlist">
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·单选15</span><span class="qno">第 1 题</span></div>
+<div class="qstem">一个图存在欧拉回路的充要条件是。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：图是连通的，且每个顶点的度数都是偶数。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2018·计算3</span><span class="qno">第 2 题</span></div>
+<div class="qstem">判断某图是否存在欧拉回路、哈密顿回路，并说明理由。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：欧拉回路：连通且全偶度；哈密顿回路：奇数顶点二分图必无，其余需具体判断。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·单选13</span><span class="qno">第 3 题</span></div>
+<div class="qstem">关于欧拉图与哈密顿图，下列说法正确的是。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：欧拉图看边、哈密顿图看点，两者无必然联系（需看原卷具体选项）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·应用2</span><span class="qno">第 4 题</span></div>
+<div class="qstem">用 Dijkstra 算法求某图从源点到各顶点的最短路径。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：按永久标号逐步扩展，累加最短距离（具体依原卷图）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·单选20</span><span class="qno">第 5 题</span></div>
+<div class="qstem">若一个图有奇数个顶点且是二分图，则它哈密顿回路。</div>
+<ul class="opts">
+<li>A、一定有</li>
+<li>B、一定没有</li>
+<li>C、可能有</li>
+<li>D、无法判断</li>
+</ul>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：B。二分图任何回路都是偶长，奇数顶点图的哈密顿回路长为奇数，矛盾。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2020·计算3</span><span class="qno">第 6 题</span></div>
+<div class="qstem">求某图的最小生成树 / 最短路径 / 旅行商问题（具体依原卷）。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：最小生成树用 Kruskal；最短路径用 Dijkstra；TSP 小规模枚举比较。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2021·单选17</span><span class="qno">第 7 题</span></div>
+<div class="qstem">关于欧拉图的判断，下列正确的是。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：连通且每个顶点度数为偶数（需看原卷具体选项）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·单选13</span><span class="qno">第 8 题</span></div>
+<div class="qstem">存在欧拉回路的图是。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：连通且每个顶点度数为偶数的那个（需看原卷选项）。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2023·计算4</span><span class="qno">第 9 题</span></div>
+<div class="qstem">求某图的最短路径（Dijkstra）或着色数（具体依原卷）。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：Dijkstra 逐步标号；着色数按图的类型套用（二分图 2、奇圈 3、轮图 3/4、完全图 n）。</div></details>
+</div>
+</div>
+</section>
+<nav class="chapnav">
+<a class="prev" href="topic-08.html">← 上一节：八、树</a>
+<a class="next" href="topic-10.html">下一节：十、布尔代数 →</a>
+</nav>
+</main>
+<footer class="footer">华南农业大学《离散结构》历年期末考试（2017—2023）真题分类解析 · 整理于 2026</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

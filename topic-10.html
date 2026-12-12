@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>十、布尔代数 · 离散结构考点复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">离散结构 · 考点分类整理</a>
+  <div class="topnav"><a href="index.html">首页目录</a><a href="index.html#cheatsheet">速查表</a></div>
+</header>
+<div class="tabs"><a class="tab " href="topic-01.html">1</a>
+<a class="tab " href="topic-02.html">2</a>
+<a class="tab " href="topic-03.html">3</a>
+<a class="tab " href="topic-04.html">4</a>
+<a class="tab " href="topic-05.html">5</a>
+<a class="tab " href="topic-06.html">6</a>
+<a class="tab " href="topic-07.html">7</a>
+<a class="tab " href="topic-08.html">8</a>
+<a class="tab " href="topic-09.html">9</a>
+<a class="tab active" href="topic-10.html">10</a></div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">10</span><h1>十、布尔代数</h1></section>
+<p class="chapter-desc">布尔函数、真值表与积之和展开式（主析取范式）。</p>
+<section class="block"><h2>考点讲解</h2>
+<p><strong class="term">布尔函数与运算：</strong>布尔变量取值 0/1；运算有 +（或）、·（与）、¯（补/非）。</p>
+<p>积之和展开式（主析取范式 DNF）：把所有使 F=1 的组合写成&quot;最小项之和&quot;。对每个使 F=1 的输入组合，写出对应最小项（变量为 1 用原变量，为 0 用补变量），各项用&quot;+&quot;连接。</p>
+<p><strong class="term">示例：</strong>F(x,y)=x+y 的真值表：(0,0)→0，(0,1)→1，(1,0)→1，(1,1)→1。使 F=1 的组合为 (0,1)、(1,0)、(1,1)，积之和展开式 = x̄y + xȳ + xy。</p>
+</section>
+<section class="block"><h2>做题技巧</h2>
+<ol class="tips">
+<li>先列真值表，把布尔函数所有输入组合的真值列出。 找 F=1 的行，每一行对应一个最小项。 写最小项：变量值为 1 用原变量（如 x），为 0 用补（如 x̄）。 用 + 连接所有最小项，就是积之和展开式。 化简：若要求最简，用卡诺图或代数法（如 x̄y+xy = y）。</li>
+</ol>
+</section>
+<section class="block"><h2>典型真题（含答案）</h2>
+<div class="qlist">
+<div class="qcard">
+<div class="qhead"><span class="qtag">2017·填空8 / 2018·填空10 / 2019·填空10 / 2020·填空10</span><span class="qno">第 1 题</span></div>
+<div class="qstem">求布尔函数 F(x,y) 的积之和展开式（具体函数依原卷）。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：先列真值表，找出使 F=1 的行，每行写一个最小项，用 + 连接。例如 F=x+y 的积之和展开式 = x̄y + xȳ + xy。</div></details>
+</div>
+<div class="qcard">
+<div class="qhead"><span class="qtag">2019·填空8</span><span class="qno">第 2 题</span></div>
+<div class="qstem">布尔函数 F(x,y,z)=x̄+y（或类似函数）的积之和展开式为。</div>
+<details class="ans"><summary>显示答案与解析</summary><div class="ansbody">答案：列真值表后逐项写出最小项之和（具体依原卷函数）。</div></details>
+</div>
+</div>
+</section>
+<nav class="chapnav">
+<a class="prev" href="topic-09.html">← 上一节：九、特殊图（欧拉图、哈密顿图等）</a>
+<a class="next" href="index.html">返回目录 →</a>
+</nav>
+</main>
+<footer class="footer">华南农业大学《离散结构》历年期末考试（2017—2023）真题分类解析 · 整理于 2026</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
